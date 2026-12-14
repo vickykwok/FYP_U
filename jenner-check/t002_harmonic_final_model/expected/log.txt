@@ -1,0 +1,84 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          DATA temp1;
+4              INPUT Hour CO2 Traffic Wind;
+5          cards;
+30         ;
+31
+
+NOTE: The data set WORK.TEMP1 has 24 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32         Data temp2;
+33              set temp1;
+34               pi = 3.1415926;
+35               H1 = Hour;
+36               H2 = Hour**2;
+37               H3 = Hour**3;
+38               T1 = Traffic;
+39               T2 = Traffic**2;
+40               T3 = Traffic**3;
+41               W1 = Wind;
+42               W2 = Wind**2;
+43               W3 = Wind**3;
+44               S2 = sin((2*pi/24)*Hour);
+45               C2 = cos((2*pi/24)*Hour);
+46               S4 = sin((4*pi/24)*Hour);
+47               C4 = cos((4*pi/24)*Hour);
+48               S6 = sin((6*pi/24)*Hour);
+49               C6 = cos((6*pi/24)*Hour);
+50               S8 = sin((8*pi/24)*Hour);
+51               C8 = cos((8*pi/24)*Hour);
+52              S10 = sin((10*pi/24)*Hour);
+53              C10 = cos((10*pi/24)*Hour);
+54              S12 = sin((12*pi/24)*Hour);
+55              C12 = cos((12*pi/24)*Hour);
+56              S14 = sin((14*pi/24)*Hour);
+57              C14 = cos((14*pi/24)*Hour);
+58              S16 = sin((16*pi/24)*Hour);
+59              C16 = cos((16*pi/24)*Hour);
+60              S18 = sin((18*pi/24)*Hour);
+61              C18 = cos((18*pi/24)*Hour);
+62              S20 = sin((20*pi/24)*Hour);
+63              C20 = cos((20*pi/24)*Hour);
+64              S22 = sin((22*pi/24)*Hour);
+65              C22 = cos((22*pi/24)*Hour);
+66              S24 = sin((24*pi/24)*Hour);
+67              C24 = cos((24*pi/24)*Hour);
+68              S26 = sin((26*pi/24)*Hour);
+69              C26 = cos((26*pi/24)*Hour);
+70
+71         Proc print data=temp2;
+
+NOTE: There were 24 observations read from the data set WORK.TEMP1.
+NOTE: The data set WORK.TEMP2 has 24 observations and 40 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+72         	Title1 'temp2';
+73             Title2 '=====';
+74         Run;
+
+NOTE: There were 24 observations read from the data set WORK.TEMP2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75
+76         Proc reg data = temp2;
+77              model CO2 = T2 T3 W2 S6 C6 C8 C12 S16 C18;
+78              Title1 'Final Regression Model for CO2 Data';
+79              Title2 '===================================';
+80         Run;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

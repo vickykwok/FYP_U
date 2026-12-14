@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_reg_traffic_wind",
+  "source_file": "CO2.sas",
+  "source_blob_sha": "0de000284dbcfb3dbc3b9e982c71f48e702d60cc",
+  "source_commit": "94c99107fd140e551e716ed9eb6fe687f6905262",
+  "notes": "CO2.sas lines 1-28 (data) and 46-50 (PROC REG on Traffic, Wind); PROC STEPWISE step not included."
+}

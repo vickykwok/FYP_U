@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_harmonic_final_model",
+  "source_file": "CO2.sas",
+  "source_blob_sha": "0de000284dbcfb3dbc3b9e982c71f48e702d60cc",
+  "source_commit": "94c99107fd140e551e716ed9eb6fe687f6905262",
+  "notes": "CO2.sas lines 1-28 (data), 53-95 (temp2 harmonics + PROC PRINT) and 120-124 (final PROC REG); PROC STEPWISE steps not included."
+}

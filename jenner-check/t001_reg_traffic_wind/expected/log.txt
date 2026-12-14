@@ -1,0 +1,26 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          DATA temp1;
+4              INPUT Hour CO2 Traffic Wind;
+5          cards;
+30         ;
+31
+
+NOTE: The data set WORK.TEMP1 has 24 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32         Proc Reg data = temp1;
+33              model CO2 = Traffic Wind;
+34              Title1 'Regression Model with Significant Linear Predictors: Traffic & Wind';
+35              Title2 '===================================================================';
+36
+37         Run;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
